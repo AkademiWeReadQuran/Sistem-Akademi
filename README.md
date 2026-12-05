@@ -11,6 +11,7 @@ Semua subprojek akademi dalam satu repo.
 | [`docs/KEPUTUSAN-EKOSISTEM.md`](docs/KEPUTUSAN-EKOSISTEM.md) | Keputusan bersama (yuran, polisi, elaun, PDPA) | dikongsi semua subprojek |
 
 ## Website di GitHub Pages
+- URL: https://akademiwereadquran.github.io/Sistem-Akademi/ (huruf besar/kecil penting)
 - Setiap push ke `main` yang mengubah `web/` akan jana dan deploy website secara automatik (`.github/workflows/pages.yml`).
 - Ubah teks: `web/src/content.py`. Ubah rupa: `web/src/style.css`.
 - Selagi `CONFIG["sudah_launch"] = False`, laman ditanda `noindex`.
