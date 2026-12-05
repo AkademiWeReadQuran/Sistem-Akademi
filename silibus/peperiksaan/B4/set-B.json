@@ -1,0 +1,299 @@
+{
+  "bintang": "B4",
+  "set": "B",
+  "topik": "Bacaan satu perkataan (huruf berbaris, tanwin, sukun dan mad tobi'ie)",
+  "jenis_penilaian": "exam_naik_bintang",
+  "status": "draf",
+  "struktur": "10 kuiz + 10 lisan, semua dijawab dengan suara",
+  "susunan_soalan": "Kuiz 1-10, Lisan 11-20",
+  "jumlah_markah": 20,
+  "lulus": 16,
+  "kuiz": [
+    {
+      "jenis": "objektif",
+      "aras": 1,
+      "soalan": "Apa bacaan perkataan ini?",
+      "pilihan": [
+        "nashoro",
+        "nushiro",
+        "nashiro",
+        "nashoru"
+      ],
+      "jawapan": "nashoro",
+      "penerangan": "Ketiga-tiga huruf berbaris fathah: na-sho-ro.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B04-B-K01",
+      "item": "نَصَرَ"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 1,
+      "soalan": "Berapa huruf dalam perkataan ini?",
+      "pilihan": [
+        "3",
+        "2",
+        "4",
+        "5"
+      ],
+      "jawapan": "3",
+      "penerangan": "Dal, Kho, Lam: 3 huruf.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B04-B-K02",
+      "item": "دَخَلَ"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 2,
+      "soalan": "Apa huruf mad dalam perkataan ini?",
+      "pilihan": [
+        "Ya",
+        "Alif",
+        "Wau",
+        "Tiada"
+      ],
+      "jawapan": "Ya",
+      "penerangan": "Ya sukun selepas Dal berbaris kasrah: dii-nu.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B04-B-K03",
+      "item": "دِيْنُ"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 2,
+      "soalan": "Berapa mad tobi'ie dalam perkataan ini?",
+      "pilihan": [
+        "2",
+        "1",
+        "3",
+        "0"
+      ],
+      "jawapan": "2",
+      "penerangan": "Dua wau mad: ya-quu-luu-na.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B04-B-K04",
+      "item": "يَقُوْلُوْنَ"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 3,
+      "soalan": "Tekan perkataan 'kaana'.",
+      "pilihan": [
+        "كَانَ",
+        "كَنَ",
+        "كُنَ",
+        "كَانُ"
+      ],
+      "jawapan": "كَانَ",
+      "penerangan": "Kaf fathah + alif, kemudian Nun fathah: kaa-na.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B04-B-K05"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 3,
+      "soalan": "Perkataan manakah ADA mad?",
+      "pilihan": [
+        "حِيْنَ",
+        "حَسَنَ",
+        "فَعَلَ",
+        "ذَهَبَ"
+      ],
+      "jawapan": "حِيْنَ",
+      "penerangan": "Hii-na: ya mad selepas Ha berbaris kasrah.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B04-B-K06"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 3,
+      "soalan": "Perkataan manakah ada huruf BERSUKUN?",
+      "pilihan": [
+        "يَفْعَلُ",
+        "فَعَلَ",
+        "نَزَلَ",
+        "صَدَقَ"
+      ],
+      "jawapan": "يَفْعَلُ",
+      "penerangan": "Ya-f-'a-lu: Fa bersukun.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B04-B-K07"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 4,
+      "soalan": "Tekan bacaan 'shodaqo'.",
+      "pilihan": [
+        "صَدَقَ",
+        "سَدَقَ",
+        "صَدَكَ",
+        "صُدِقَ"
+      ],
+      "jawapan": "صَدَقَ",
+      "penerangan": "Shod (tebal, bukan Sin) dan Qof (bukan Kaf).",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B04-B-K08"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 4,
+      "soalan": "Perkataan ini dibaca 'kaana'. Kenapa 'kaa' dibaca panjang?",
+      "pilihan": [
+        "Ada alif selepas fathah",
+        "Ada tanwin",
+        "Ada ya sukun",
+        "Ada syaddah"
+      ],
+      "jawapan": "Ada alif selepas fathah",
+      "penerangan": "Alif selepas fathah ialah mad tobi'ie.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B04-B-K09",
+      "item": "كَانَ"
+    },
+    {
+      "jenis": "padanan",
+      "aras": 4,
+      "soalan": "Padankan perkataan dengan bacaannya.",
+      "pasangan": {
+        "سَمِعَ": "sami'a",
+        "قِيْلَ": "qiila",
+        "يَقُوْلُ": "yaquulu"
+      },
+      "penerangan": "Bezakan baris pendek dan mad.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "nota_markah": "1 markah jika semua pasangan betul",
+      "id": "B04-B-K10"
+    }
+  ],
+  "lisan": [
+    {
+      "jenis": "lisan_guru",
+      "aras": 1,
+      "arahan": "Baca perkataan ini.",
+      "item": "نَزَلَ",
+      "jawapan": "nazala",
+      "kriteria_betul": "Baca perkataan dengan baris penuh (tidak diwaqafkan), lancar tanpa mengeja, tanpa bantuan guru",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B04-B-L01"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 1,
+      "arahan": "Baca perkataan ini.",
+      "item": "رَجَعَ",
+      "jawapan": "roja'a",
+      "kriteria_betul": "Baca perkataan dengan baris penuh (tidak diwaqafkan), lancar tanpa mengeja, tanpa bantuan guru",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B04-B-L02"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 2,
+      "arahan": "Baca perkataan ini.",
+      "item": "طَلَعَ",
+      "jawapan": "thola'a",
+      "kriteria_betul": "Baca perkataan dengan baris penuh (tidak diwaqafkan), lancar tanpa mengeja, tanpa bantuan guru",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B04-B-L03"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 2,
+      "arahan": "Baca perkataan bermad ini.",
+      "item": "نُوْرُ",
+      "jawapan": "nuuru",
+      "kriteria_betul": "Baca perkataan dengan baris penuh (tidak diwaqafkan), lancar tanpa mengeja, tanpa bantuan guru",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B04-B-L04"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 3,
+      "arahan": "Baca perkataan bersukun ini.",
+      "item": "يَشْكُرُ",
+      "jawapan": "yasykuru",
+      "kriteria_betul": "Baca perkataan dengan baris penuh (tidak diwaqafkan), lancar tanpa mengeja, tanpa bantuan guru",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B04-B-L05"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 3,
+      "arahan": "Baca perkataan bermad dan bertanwin ini.",
+      "item": "بَابٌ",
+      "jawapan": "baabun",
+      "kriteria_betul": "Baca perkataan dengan baris penuh (tidak diwaqafkan), lancar tanpa mengeja, tanpa bantuan guru",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B04-B-L06"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 4,
+      "arahan": "Baca kedua-dua perkataan. Bunyi mesti berbeza.",
+      "item": "عَلِمَ  أَلِمَ",
+      "jawapan": "'alima, alima",
+      "kriteria_betul": "Kedua-dua perkataan betul; beza bunyi jelas",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B04-B-L07"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 4,
+      "arahan": "Baca kedua-dua perkataan: satu pendek, satu panjang.",
+      "item": "نَصَرَ  نَاصِرُ",
+      "jawapan": "nashoro, naashiru",
+      "kriteria_betul": "Kedua-dua betul; mad 2 harakat tepat",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B04-B-L08"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 3,
+      "arahan": "Baca ketiga-tiga perkataan, dari kanan ke kiri.",
+      "item": "قَامَ  نَامَ  زَادَ",
+      "jawapan": "qooma, naama, zaada",
+      "kriteria_betul": "Ketiga-tiga betul tanpa mengeja",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B04-B-L09"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 4,
+      "arahan": "Baca perkataan dengan dua mad ini.",
+      "item": "تَقُوْلُوْنَ",
+      "jawapan": "taquuluuna",
+      "kriteria_betul": "Betul; kedua-dua mad 2 harakat",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B04-B-L10"
+    }
+  ]
+}

@@ -1,0 +1,298 @@
+{
+  "bintang": "B2",
+  "set": "B",
+  "topik": "Huruf individu berbaris (fathah, kasrah, dhommah, tanwin, sukun)",
+  "jenis_penilaian": "exam_naik_bintang",
+  "status": "draf",
+  "struktur": "10 kuiz + 10 lisan, semua dijawab dengan suara",
+  "susunan_soalan": "Kuiz 1-10, Lisan 11-20",
+  "jumlah_markah": 20,
+  "lulus": 16,
+  "kuiz": [
+    {
+      "jenis": "objektif",
+      "aras": 1,
+      "soalan": "Apa nama baris pada huruf ini?",
+      "pilihan": [
+        "Kasrah",
+        "Fathah",
+        "Dhommah",
+        "Kasratain"
+      ],
+      "jawapan": "Kasrah",
+      "penerangan": "Kasrah: garis condong di bawah huruf, bunyi 'i'.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B02-B-K01",
+      "item": "نِ"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 1,
+      "soalan": "Apa nama tanda pada huruf ini?",
+      "pilihan": [
+        "Sukun",
+        "Fathah",
+        "Dhommah",
+        "Tanwin"
+      ],
+      "jawapan": "Sukun",
+      "penerangan": "Sukun: bulatan kecil di atas huruf; huruf dimatikan.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B02-B-K02",
+      "item": "لْ"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 2,
+      "soalan": "Baris manakah berbunyi 'u'?",
+      "pilihan": [
+        "Dhommah",
+        "Fathah",
+        "Kasrah",
+        "Sukun"
+      ],
+      "jawapan": "Dhommah",
+      "penerangan": "Dhommah berbunyi 'u'.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B02-B-K03"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 2,
+      "soalan": "Apa bacaan huruf ini?",
+      "pilihan": [
+        "za",
+        "zi",
+        "zu",
+        "zan"
+      ],
+      "jawapan": "za",
+      "penerangan": "Zai berbaris fathah dibaca 'za'.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B02-B-K04",
+      "item": "زَ"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 3,
+      "soalan": "Tekan bacaan 'tu'.",
+      "pilihan": [
+        "تُ",
+        "تَ",
+        "تِ",
+        "تٌ"
+      ],
+      "jawapan": "تُ",
+      "penerangan": "Ta dhommah dibaca 'tu'. Ta dhommatain dibaca 'tun'.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B02-B-K05"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 3,
+      "soalan": "Apa bacaan huruf ini?",
+      "pilihan": [
+        "hin",
+        "hi",
+        "han",
+        "hun"
+      ],
+      "jawapan": "hin",
+      "penerangan": "Ha Bulat kasratain dibaca 'hin'.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B02-B-K06",
+      "item": "هٍ"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 3,
+      "soalan": "Huruf manakah BERSUKUN?",
+      "pilihan": [
+        "مْ",
+        "مَ",
+        "مٌ",
+        "مِ"
+      ],
+      "jawapan": "مْ",
+      "penerangan": "Bulatan kecil di atas huruf ialah sukun.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B02-B-K07"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 4,
+      "soalan": "Tekan bacaan 'ud'.",
+      "pilihan": [
+        "أُدْ",
+        "أُدُ",
+        "أَدْ",
+        "إِدْ"
+      ],
+      "jawapan": "أُدْ",
+      "penerangan": "Hamzah dhommah + Dal sukun: 'ud'.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B02-B-K08"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 4,
+      "soalan": "Tekan bacaan 'tho'.",
+      "pilihan": [
+        "طَ",
+        "تَ",
+        "ظَ",
+        "طِ"
+      ],
+      "jawapan": "طَ",
+      "penerangan": "Tho (ط) tebal; Ta (ت) nipis; Zho (ظ) bunyi lain.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B02-B-K09"
+    },
+    {
+      "jenis": "padanan",
+      "aras": 4,
+      "soalan": "Padankan huruf dengan bacaannya.",
+      "pasangan": {
+        "قًا": "qon",
+        "قٍ": "qin",
+        "قٌ": "qun"
+      },
+      "penerangan": "Tanwin: 'an', 'in', 'un'.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "nota_markah": "1 markah jika semua pasangan betul",
+      "id": "B02-B-K10"
+    }
+  ],
+  "lisan": [
+    {
+      "jenis": "lisan_guru",
+      "aras": 1,
+      "arahan": "Baca huruf berbaris ini.",
+      "item": "ثَ",
+      "jawapan": "tsa",
+      "kriteria_betul": "Baca dengan betul (bunyi dan makhraj) tanpa bantuan guru",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B02-B-L01"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 1,
+      "arahan": "Baca huruf berbaris ini.",
+      "item": "ضِ",
+      "jawapan": "dhi",
+      "kriteria_betul": "Baca dengan betul (bunyi dan makhraj) tanpa bantuan guru",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B02-B-L02"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 1,
+      "arahan": "Baca huruf berbaris ini.",
+      "item": "غُ",
+      "jawapan": "ghu",
+      "kriteria_betul": "Baca dengan betul (bunyi dan makhraj) tanpa bantuan guru",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B02-B-L03"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 2,
+      "arahan": "Baca ketiga-tiga huruf, dari kanan ke kiri.",
+      "item": "شَ  شِ  شُ",
+      "jawapan": "sya, syi, syu",
+      "kriteria_betul": "Ketiga-tiga betul",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B02-B-L04"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 3,
+      "arahan": "Baca huruf bertanwin ini, dari kanan ke kiri.",
+      "item": "دًا  دٍ  دٌ",
+      "jawapan": "dan, din, dun",
+      "kriteria_betul": "Ketiga-tiga betul, dengung tanwin jelas",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B02-B-L05"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 4,
+      "arahan": "Baca kedua-dua huruf. Bunyi mesti berbeza.",
+      "item": "ذَ  زَ",
+      "jawapan": "dza, za",
+      "kriteria_betul": "Kedua-dua betul dan bunyi jelas berbeza",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B02-B-L06"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 4,
+      "arahan": "Baca kedua-dua huruf. Bunyi mesti berbeza.",
+      "item": "عَ  أَ",
+      "jawapan": "'a ('Ain), a (Hamzah)",
+      "kriteria_betul": "Kedua-dua betul dan makhraj jelas berbeza",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B02-B-L07"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 3,
+      "arahan": "Baca huruf bersukun ini, dari kanan ke kiri.",
+      "item": "أَلْ  أُفْ",
+      "jawapan": "al, uf",
+      "kriteria_betul": "Kedua-dua betul, huruf sukun dimatikan",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B02-B-L08"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 3,
+      "arahan": "Baca huruf berbaris ini, dari kanan ke kiri.",
+      "item": "بِ  خَ  رُ  كِ  يَ",
+      "jawapan": "bi, kho, ru, ki, ya",
+      "kriteria_betul": "Semua 5 betul tanpa bantuan",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B02-B-L09"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 4,
+      "arahan": "Baca huruf berbaris dan bertanwin ini, dari kanan ke kiri.",
+      "item": "وَ  وًا  حُ  حٌ",
+      "jawapan": "wa, wan, hu, hun",
+      "kriteria_betul": "Semua 4 betul; beza baris dan tanwin jelas",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B02-B-L10"
+    }
+  ]
+}

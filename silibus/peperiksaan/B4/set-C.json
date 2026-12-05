@@ -1,0 +1,299 @@
+{
+  "bintang": "B4",
+  "set": "C",
+  "topik": "Bacaan satu perkataan (huruf berbaris, tanwin, sukun dan mad tobi'ie)",
+  "jenis_penilaian": "exam_naik_bintang",
+  "status": "draf",
+  "struktur": "10 kuiz + 10 lisan, semua dijawab dengan suara",
+  "susunan_soalan": "Kuiz 1-10, Lisan 11-20",
+  "jumlah_markah": 20,
+  "lulus": 16,
+  "kuiz": [
+    {
+      "jenis": "objektif",
+      "aras": 1,
+      "soalan": "Apa bacaan perkataan ini?",
+      "pilihan": [
+        "sami'a",
+        "sama'a",
+        "sumi'a",
+        "sami'u"
+      ],
+      "jawapan": "sami'a",
+      "penerangan": "Sa-mi-'a: Mim berbaris kasrah.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B04-C-K01",
+      "item": "سَمِعَ"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 1,
+      "soalan": "Berapa huruf dalam perkataan ini?",
+      "pilihan": [
+        "3",
+        "2",
+        "4",
+        "5"
+      ],
+      "jawapan": "3",
+      "penerangan": "Fa, Ta, Ha: 3 huruf.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B04-C-K02",
+      "item": "فَتَحَ"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 2,
+      "soalan": "Apa huruf mad dalam perkataan ini?",
+      "pilihan": [
+        "Wau",
+        "Alif",
+        "Ya",
+        "Tiada"
+      ],
+      "jawapan": "Wau",
+      "penerangan": "Wau sukun selepas Nun berbaris dhommah: nuu-ru.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B04-C-K03",
+      "item": "نُوْرُ"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 2,
+      "soalan": "Berapa mad tobi'ie dalam perkataan ini?",
+      "pilihan": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "jawapan": "1",
+      "penerangan": "Satu alif mad (taa). Tanwin bukan mad.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B04-C-K04",
+      "item": "كِتَابٌ"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 3,
+      "soalan": "Tekan perkataan 'yaktubu'.",
+      "pilihan": [
+        "يَكْتُبُ",
+        "يَكْتَبُ",
+        "يُكْتَبُ",
+        "يَكْتُبَ"
+      ],
+      "jawapan": "يَكْتُبُ",
+      "penerangan": "Ya-k-tu-bu: Kaf bersukun, Ta dan Ba berbaris dhommah.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B04-C-K05"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 3,
+      "soalan": "Perkataan manakah ADA mad?",
+      "pilihan": [
+        "قَامَ",
+        "قَتَلَ",
+        "جَعَلَ",
+        "خَلَقَ"
+      ],
+      "jawapan": "قَامَ",
+      "penerangan": "Qoo-ma: alif mad selepas Qof berbaris fathah.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B04-C-K06"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 3,
+      "soalan": "Perkataan manakah ada huruf BERSUKUN?",
+      "pilihan": [
+        "تَفْتَحُ",
+        "فَتَحَ",
+        "ذَهَبَ",
+        "عَلِمَ"
+      ],
+      "jawapan": "تَفْتَحُ",
+      "penerangan": "Ta-f-ta-hu: Fa bersukun.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B04-C-K07"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 4,
+      "soalan": "Tekan bacaan 'hiina'.",
+      "pilihan": [
+        "حِيْنَ",
+        "هِيْنَ",
+        "حِنَ",
+        "حِيْنُ"
+      ],
+      "jawapan": "حِيْنَ",
+      "penerangan": "Ha (bukan Ha Bulat), ya mad, Nun berbaris fathah.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B04-C-K08"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 4,
+      "soalan": "Perkataan ini dibaca 'nuuru'. Kenapa 'nuu' dibaca panjang?",
+      "pilihan": [
+        "Ada wau sukun selepas dhommah",
+        "Ada tanwin",
+        "Ada alif",
+        "Ada syaddah"
+      ],
+      "jawapan": "Ada wau sukun selepas dhommah",
+      "penerangan": "Wau mati selepas dhommah ialah mad tobi'ie.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B04-C-K09",
+      "item": "نُوْرُ"
+    },
+    {
+      "jenis": "padanan",
+      "aras": 4,
+      "soalan": "Padankan perkataan dengan bacaannya.",
+      "pasangan": {
+        "خَرَجَ": "khoroja",
+        "دِيْنُ": "diinu",
+        "بَابٌ": "baabun"
+      },
+      "penerangan": "Bezakan baris pendek, mad dan tanwin.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "nota_markah": "1 markah jika semua pasangan betul",
+      "id": "B04-C-K10"
+    }
+  ],
+  "lisan": [
+    {
+      "jenis": "lisan_guru",
+      "aras": 1,
+      "arahan": "Baca perkataan ini.",
+      "item": "فَعَلَ",
+      "jawapan": "fa'ala",
+      "kriteria_betul": "Baca perkataan dengan baris penuh (tidak diwaqafkan), lancar tanpa mengeja, tanpa bantuan guru",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B04-C-L01"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 1,
+      "arahan": "Baca perkataan ini.",
+      "item": "بَلَغَ",
+      "jawapan": "balagho",
+      "kriteria_betul": "Baca perkataan dengan baris penuh (tidak diwaqafkan), lancar tanpa mengeja, tanpa bantuan guru",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B04-C-L02"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 2,
+      "arahan": "Baca perkataan ini.",
+      "item": "ظَلَمَ",
+      "jawapan": "zholama",
+      "kriteria_betul": "Baca perkataan dengan baris penuh (tidak diwaqafkan), lancar tanpa mengeja, tanpa bantuan guru",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B04-C-L03"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 2,
+      "arahan": "Baca perkataan bermad ini.",
+      "item": "طِيْنُ",
+      "jawapan": "thiinu",
+      "kriteria_betul": "Baca perkataan dengan baris penuh (tidak diwaqafkan), lancar tanpa mengeja, tanpa bantuan guru",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B04-C-L04"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 3,
+      "arahan": "Baca perkataan bersukun ini.",
+      "item": "يَحْسَبُ",
+      "jawapan": "yahsabu",
+      "kriteria_betul": "Baca perkataan dengan baris penuh (tidak diwaqafkan), lancar tanpa mengeja, tanpa bantuan guru",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B04-C-L05"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 3,
+      "arahan": "Baca perkataan bermad dan bertanwin ini.",
+      "item": "سَلَامٌ",
+      "jawapan": "salaamun",
+      "kriteria_betul": "Baca perkataan dengan baris penuh (tidak diwaqafkan), lancar tanpa mengeja, tanpa bantuan guru",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B04-C-L06"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 4,
+      "arahan": "Baca kedua-dua perkataan. Bunyi mesti berbeza.",
+      "item": "حَلَقَ  خَلَقَ",
+      "jawapan": "halaqo, kholaqo",
+      "kriteria_betul": "Kedua-dua perkataan betul; beza bunyi jelas",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B04-C-L07"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 4,
+      "arahan": "Baca kedua-dua perkataan: satu pendek, satu panjang.",
+      "item": "كَتَبَ  كَاتِبُ",
+      "jawapan": "kataba, kaatibu",
+      "kriteria_betul": "Kedua-dua betul; mad 2 harakat tepat",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B04-C-L08"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 3,
+      "arahan": "Baca ketiga-tiga perkataan, dari kanan ke kiri.",
+      "item": "سَارَ  عَادَ  طَارَ",
+      "jawapan": "saaro, 'aada, thooro",
+      "kriteria_betul": "Ketiga-tiga betul tanpa mengeja",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B04-C-L09"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 4,
+      "arahan": "Baca perkataan bersukun dan bermad ini.",
+      "item": "يَعْلَمُوْنَ",
+      "jawapan": "ya'lamuuna",
+      "kriteria_betul": "Betul; sukun jelas dan mad 2 harakat",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B04-C-L10"
+    }
+  ]
+}

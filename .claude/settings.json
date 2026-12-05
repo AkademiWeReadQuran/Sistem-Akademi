@@ -1,0 +1,30 @@
+{
+  "extraKnownMarketplaces": {
+    "superpowers-marketplace": {
+      "source": {
+        "source": "github",
+        "repo": "obra/superpowers-marketplace"
+      }
+    },
+    "anthropic-agent-skills": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/skills"
+      }
+    },
+    "21st": {
+      "source": {
+        "source": "github",
+        "repo": "21st-dev/claude-code-plugin"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "supabase@anthropic-plugin-directory": true,
+    "netlify@anthropic-plugin-directory": true,
+    "security-guidance@anthropic-plugin-directory": true,
+    "21st-21st-dev-vz9vruce@anthropic-plugin-directory": true,
+    "superpowers@superpowers-marketplace": true,
+    "example-skills@anthropic-agent-skills": true
+  }
+}

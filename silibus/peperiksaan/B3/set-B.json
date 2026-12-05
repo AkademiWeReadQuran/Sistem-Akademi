@@ -1,0 +1,297 @@
+{
+  "bintang": "B3",
+  "set": "B",
+  "topik": "Huruf berbaris dan mad tobi'ie (mad asli)",
+  "jenis_penilaian": "exam_naik_bintang",
+  "status": "draf",
+  "struktur": "10 kuiz + 10 lisan, semua dijawab dengan suara",
+  "susunan_soalan": "Kuiz 1-10, Lisan 11-20",
+  "jumlah_markah": 20,
+  "lulus": 16,
+  "kuiz": [
+    {
+      "jenis": "objektif",
+      "aras": 1,
+      "soalan": "Apa huruf mad dalam bacaan ini?",
+      "pilihan": [
+        "Ya",
+        "Alif",
+        "Wau",
+        "Sin"
+      ],
+      "jawapan": "Ya",
+      "penerangan": "Ya mati selepas kasrah ialah huruf mad.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B03-B-K01",
+      "item": "سِيْ"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 1,
+      "soalan": "Berapa huruf mad?",
+      "pilihan": [
+        "3",
+        "2",
+        "4",
+        "6"
+      ],
+      "jawapan": "3",
+      "penerangan": "Huruf mad: alif, wau, ya.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B03-B-K02"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 2,
+      "soalan": "Bacaan ini pendek atau panjang?",
+      "pilihan": [
+        "Panjang 2 harakat",
+        "Pendek",
+        "Panjang 4 harakat",
+        "Panjang 6 harakat"
+      ],
+      "jawapan": "Panjang 2 harakat",
+      "penerangan": "Kaf fathah + alif: mad tobi'ie 2 harakat.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B03-B-K03",
+      "item": "كَا"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 2,
+      "soalan": "Apa bacaan ini?",
+      "pilihan": [
+        "mii",
+        "mi",
+        "maa",
+        "muu"
+      ],
+      "jawapan": "mii",
+      "penerangan": "Mim kasrah + ya mad: 'mii'.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B03-B-K04",
+      "item": "مِيْ"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 3,
+      "soalan": "Tekan bacaan 'nuu'.",
+      "pilihan": [
+        "نُوْ",
+        "نُ",
+        "نِيْ",
+        "نٌ"
+      ],
+      "jawapan": "نُوْ",
+      "penerangan": "Nun dhommah + wau mad: 'nuu'. Dhommatain berbunyi 'nun'.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B03-B-K05"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 3,
+      "soalan": "Huruf manakah TIADA mad?",
+      "pilihan": [
+        "لِ",
+        "لَا",
+        "لِيْ",
+        "لُوْ"
+      ],
+      "jawapan": "لِ",
+      "penerangan": "Lam kasrah tanpa ya mad: dibaca pendek.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B03-B-K06"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 3,
+      "soalan": "Huruf mad ALIF datang selepas baris apa?",
+      "pilihan": [
+        "Fathah",
+        "Kasrah",
+        "Dhommah",
+        "Sukun"
+      ],
+      "jawapan": "Fathah",
+      "penerangan": "Alif mad selepas fathah.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B03-B-K07"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 4,
+      "soalan": "Tekan bacaan panjang 'thoo'.",
+      "pilihan": [
+        "طَا",
+        "تَا",
+        "طَ",
+        "ظَا"
+      ],
+      "jawapan": "طَا",
+      "penerangan": "Tho fathah + alif: 'thoo' (tebal). Ta nipis.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B03-B-K08"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 4,
+      "soalan": "Kenapa ي dalam دِيْ dibaca panjang?",
+      "pilihan": [
+        "Ya mati selepas kasrah",
+        "Ya berbaris fathah",
+        "Ada tanwin",
+        "Dal berbaris dhommah"
+      ],
+      "jawapan": "Ya mati selepas kasrah",
+      "penerangan": "Ya mati yang didahului kasrah ialah huruf mad.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B03-B-K09"
+    },
+    {
+      "jenis": "padanan",
+      "aras": 4,
+      "soalan": "Padankan bacaan dengan sebutannya.",
+      "pasangan": {
+        "فَا": "faa",
+        "فِ": "fi",
+        "فُوْ": "fuu"
+      },
+      "penerangan": "Ada mad: panjang. Tiada mad: pendek.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "nota_markah": "1 markah jika semua pasangan betul",
+      "id": "B03-B-K10"
+    }
+  ],
+  "lisan": [
+    {
+      "jenis": "lisan_guru",
+      "aras": 1,
+      "arahan": "Baca bacaan bermad ini.",
+      "item": "ثَا",
+      "jawapan": "tsaa",
+      "kriteria_betul": "Baca dengan betul, mad dipanjangkan 2 harakat, tanpa bantuan guru",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B03-B-L01"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 1,
+      "arahan": "Baca bacaan bermad ini.",
+      "item": "ضِيْ",
+      "jawapan": "dhii",
+      "kriteria_betul": "Baca dengan betul, mad dipanjangkan 2 harakat, tanpa bantuan guru",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B03-B-L02"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 1,
+      "arahan": "Baca bacaan bermad ini.",
+      "item": "غُوْ",
+      "jawapan": "ghuu",
+      "kriteria_betul": "Baca dengan betul, mad dipanjangkan 2 harakat, tanpa bantuan guru",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B03-B-L03"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 2,
+      "arahan": "Baca ketiga-tiga, dari kanan ke kiri.",
+      "item": "شَا  شِيْ  شُوْ",
+      "jawapan": "syaa, syii, syuu",
+      "kriteria_betul": "Ketiga-tiga betul dan dipanjangkan 2 harakat",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B03-B-L04"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 3,
+      "arahan": "Baca kedua-duanya. Satu pendek, satu panjang.",
+      "item": "كِ  كِيْ",
+      "jawapan": "ki, kii",
+      "kriteria_betul": "Beza pendek (1) dan panjang (2 harakat) jelas",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B03-B-L05"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 4,
+      "arahan": "Baca kedua-duanya. Bunyi mesti berbeza.",
+      "item": "ذَا  زَا",
+      "jawapan": "dzaa, zaa",
+      "kriteria_betul": "Kedua-dua betul dan bunyi jelas berbeza",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B03-B-L06"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 4,
+      "arahan": "Baca kedua-duanya. Bunyi mesti berbeza.",
+      "item": "عَا  آ",
+      "jawapan": "'aa ('Ain), aa (Hamzah)",
+      "kriteria_betul": "Kedua-dua betul; makhraj jelas berbeza",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B03-B-L07"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 3,
+      "arahan": "Baca dari kanan ke kiri: ada pendek, ada panjang.",
+      "item": "خَا  دُ  ذِيْ  رَ  زُوْ",
+      "jawapan": "khoo, du, dzii, ro, zuu",
+      "kriteria_betul": "Semua 5 betul; panjang pendek tepat",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B03-B-L08"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 3,
+      "arahan": "Baca dengan panjang tepat 2 harakat (tidak terlalu panjang atau pendek).",
+      "item": "يُوْ",
+      "jawapan": "yuu",
+      "kriteria_betul": "Mad tepat 2 harakat",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B03-B-L09"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 4,
+      "arahan": "Baca dari kanan ke kiri: mad dan tanwin.",
+      "item": "هُوْ  هٌ  وَا  وًا",
+      "jawapan": "huu, hun, waa, wan",
+      "kriteria_betul": "Semua 4 betul; beza mad dan tanwin jelas",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B03-B-L10"
+    }
+  ]
+}

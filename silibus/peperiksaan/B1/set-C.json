@@ -1,0 +1,297 @@
+{
+  "bintang": "B1",
+  "set": "C",
+  "topik": "Huruf hijaiyyah dan makhraj umum",
+  "jenis_penilaian": "exam_naik_bintang",
+  "status": "draf",
+  "struktur": "10 kuiz bergamifikasi (sistem) + 10 lisan (guru)",
+  "susunan_soalan": "Kuiz 1-10, Lisan 11-20",
+  "jumlah_markah": 20,
+  "lulus": 16,
+  "kuiz": [
+    {
+      "jenis": "objektif",
+      "aras": 1,
+      "soalan": "Apa nama huruf ini?",
+      "pilihan": [
+        "Dal",
+        "Dzal",
+        "Zai",
+        "Ro"
+      ],
+      "jawapan": "Dzal",
+      "penerangan": "ذ ialah Dzal (Dal + satu titik).",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B01-C-K01",
+      "item": "ذ"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 1,
+      "soalan": "Tekan huruf Lam Alif.",
+      "pilihan": [
+        "لا",
+        "ك",
+        "ل",
+        "ا"
+      ],
+      "jawapan": "لا",
+      "penerangan": "Lam Alif (لا) ialah gabungan Lam dan Alif.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B01-C-K02"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 3,
+      "soalan": "Huruf manakah titiknya di ATAS?",
+      "pilihan": [
+        "ن",
+        "ب",
+        "ي",
+        "ج"
+      ],
+      "jawapan": "ن",
+      "penerangan": "Nun (ن) ada satu titik di atas.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B01-C-K03"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 2,
+      "soalan": "Berapa titik pada huruf ini?",
+      "pilihan": [
+        "1",
+        "2",
+        "3",
+        "Tiada"
+      ],
+      "jawapan": "3",
+      "penerangan": "Syin (ش) ada tiga titik di atas.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B01-C-K04",
+      "item": "ش"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 4,
+      "soalan": "Huruf ini sama bentuk dengan ص tetapi ada satu titik di atas. Huruf apa?",
+      "pilihan": [
+        "ض",
+        "ظ",
+        "ط",
+        "ش"
+      ],
+      "jawapan": "ض",
+      "penerangan": "Dhod (ض) = bentuk Shod + satu titik.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B01-C-K05"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 3,
+      "soalan": "Huruf apa yang hilang?",
+      "pilihan": [
+        "ك",
+        "م",
+        "ن",
+        "و"
+      ],
+      "jawapan": "ك",
+      "penerangan": "Turutan: Fa, Qof, Kaf, Lam.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B01-C-K06",
+      "item": "ف ق __ ل"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 2,
+      "soalan": "Berapa huruf keluar dari BIBIR?",
+      "pilihan": [
+        "4",
+        "3",
+        "6",
+        "18"
+      ],
+      "jawapan": "4",
+      "penerangan": "Huruf bibir: Fa, Ba, Mim, Wau.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B01-C-K07"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 4,
+      "soalan": "Huruf manakah keluar dari KERONGKONG?",
+      "pilihan": [
+        "خ",
+        "ك",
+        "ق",
+        "ش"
+      ],
+      "jawapan": "خ",
+      "penerangan": "Kho (خ) kerongkong atas. Kaf dan Qof dari pangkal lidah, bukan kerongkong.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B01-C-K08"
+    },
+    {
+      "jenis": "objektif",
+      "aras": 4,
+      "soalan": "ع dan أ sama-sama huruf kerongkong. Yang mana keluar dari kerongkong TENGAH?",
+      "pilihan": [
+        "ع",
+        "أ",
+        "Kedua-duanya",
+        "Bukan kedua-duanya"
+      ],
+      "jawapan": "ع",
+      "penerangan": "Kerongkong tengah: 'Ain dan Ha. Hamzah dari kerongkong bawah.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "id": "B01-C-K09"
+    },
+    {
+      "jenis": "padanan",
+      "aras": 3,
+      "soalan": "Padankan huruf dengan tempat keluarnya.",
+      "pasangan": {
+        "ف": "Bibir",
+        "ح": "Kerongkong",
+        "س": "Lidah"
+      },
+      "penerangan": "Fa: bibir. Ha: kerongkong tengah. Sin: hujung lidah.",
+      "markah": 1,
+      "xp": 5,
+      "perlu_semakan_guru": false,
+      "nota_markah": "1 markah jika semua pasangan betul",
+      "id": "B01-C-K10"
+    }
+  ],
+  "lisan": [
+    {
+      "jenis": "lisan_guru",
+      "aras": 1,
+      "arahan": "Guru tunjuk huruf, pelajar sebut nama.",
+      "item": "ت",
+      "jawapan": "Ta",
+      "kriteria_betul": "Sebut nama huruf dengan betul tanpa bantuan guru",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B01-C-L01"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 1,
+      "arahan": "Guru tunjuk huruf, pelajar sebut nama.",
+      "item": "ح",
+      "jawapan": "Ha",
+      "kriteria_betul": "Sebut nama huruf dengan betul tanpa bantuan guru",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B01-C-L02"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 1,
+      "arahan": "Guru tunjuk huruf, pelajar sebut nama.",
+      "item": "ش",
+      "jawapan": "Syin",
+      "kriteria_betul": "Sebut nama huruf dengan betul tanpa bantuan guru",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B01-C-L03"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 1,
+      "arahan": "Guru tunjuk huruf, pelajar sebut nama.",
+      "item": "ط",
+      "jawapan": "Tho",
+      "kriteria_betul": "Sebut nama huruf dengan betul tanpa bantuan guru",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B01-C-L04"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 1,
+      "arahan": "Guru tunjuk huruf, pelajar sebut nama.",
+      "item": "ن",
+      "jawapan": "Nun",
+      "kriteria_betul": "Sebut nama huruf dengan betul tanpa bantuan guru",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B01-C-L05"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 1,
+      "arahan": "Guru tunjuk huruf, pelajar sebut nama.",
+      "item": "ي",
+      "jawapan": "Ya",
+      "kriteria_betul": "Sebut nama huruf dengan betul tanpa bantuan guru",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B01-C-L06"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 4,
+      "arahan": "Sebut kedua-dua huruf. Bunyi mesti berbeza.",
+      "item": "ص  س",
+      "jawapan": "Shod, Sin",
+      "kriteria_betul": "Kedua-dua betul dan bunyi jelas berbeza",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B01-C-L07"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 4,
+      "arahan": "Sebut kedua-dua huruf. Bunyi mesti berbeza.",
+      "item": "ق  ك",
+      "jawapan": "Qof, Kaf",
+      "kriteria_betul": "Kedua-dua betul dan bunyi jelas berbeza",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B01-C-L08"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 3,
+      "arahan": "Sebut ikut turutan, dari kanan ke kiri.",
+      "item": "ف ق ك ل م ن و ه لا ي",
+      "jawapan": "Fa, Qof, Kaf, Lam, Mim, Nun, Wau, Ha Bulat, Lam Alif, Ya",
+      "kriteria_betul": "Semua 10 huruf betul dan ikut turutan",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B01-C-L09"
+    },
+    {
+      "jenis": "lisan_guru",
+      "aras": 3,
+      "arahan": "Sebut nama huruf, kemudian tunjuk/sebut tempat keluarnya.",
+      "item": "خ  ل",
+      "jawapan": "Kho: kerongkong. Lam: lidah",
+      "kriteria_betul": "Kedua-dua nama dan tempat betul",
+      "markah": 1,
+      "perlu_semakan_guru": false,
+      "id": "B01-C-L10"
+    }
+  ]
+}
