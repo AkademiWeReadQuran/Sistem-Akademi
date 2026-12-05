@@ -34,7 +34,7 @@ function skema_() {
     CutiAkademi: ['CutiID', 'TarikhMula', 'TarikhTamat', 'Nama'],
     Invois: ['InvoisID', 'NoInvois', 'KeluargaID', 'Bulan', 'Jenis', 'BilAnakAktif', 'KadarBahasa', 'YuranBulanan',
       'BilKelas', 'HargaSekelas', 'BilCuti', 'PotonganCuti', 'BilKelasDicaj', 'Kredit', 'Jumlah', 'TarikhAkhir', 'Status',
-      'Ditangguh', 'RujukanBayaran', 'TarikhSah', 'DisahkanOleh', 'PautanResit', 'Catatan', 'DibuatPada'],
+      'Ditangguh', 'RujukanBayaran', 'TarikhSah', 'DisahkanOleh', 'PautanResit', 'Catatan', 'DibuatPada', 'ResitDimuatNaik'],
     Kredit: ['KreditID', 'KeluargaID', 'SesiID', 'Amaun', 'Sebab', 'BulanGuna', 'Status', 'InvoisID'],
     Tuntutan: ['TuntutanID', 'GuruID', 'Bulan', 'SesiID', 'KeluargaID', 'Tarikh', 'Jenis', 'Keterangan', 'Amaun', 'Status',
       'TarikhBayar', 'RujukanBayar', 'DibuatPada'],
@@ -176,6 +176,11 @@ function templatAsal_() {
     ['invois_terima', 'BM', 'Bayaran diterima',
       'Assalamualaikum {nama}. Bayaran RM{jumlah} untuk invois {noInvois} (bulan {bulan}) telah diterima dan disahkan. Terima kasih, semoga dipermudahkan.'],
     ['invois_terima', 'EN', 'Payment received',
-      'Assalamualaikum {nama}. Payment of RM{jumlah} for invoice {noInvois} ({bulan}) has been received and confirmed. Thank you.']
+      'Assalamualaikum {nama}. Payment of RM{jumlah} for invoice {noInvois} ({bulan}) has been received and confirmed. Thank you.'],
+    // Fasa 7: ibu bapa batal kelas melalui portal → maklumkan guru. Ruang isian: {guru} {nama} {anak} {tarikh} {masa} {sebab} {pilihan}
+    ['ibubapa_batal', 'BM', 'Ibu bapa batal kelas (kepada guru)',
+      'Assalamualaikum Cikgu {guru}. Saya {nama}, penjaga {anak}. Saya telah membatalkan kelas {tarikh} jam {masa} melalui portal. Sebab: {sebab}. {pilihan} Terima kasih.'],
+    ['ibubapa_batal', 'EN', 'Parent cancelled class (to teacher)',
+      'Assalamualaikum Teacher {guru}. I am {nama}, guardian of {anak}. I have cancelled the class on {tarikh} at {masa} through the portal. Reason: {sebab}. {pilihan} Thank you.']
   ];
 }

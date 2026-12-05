@@ -200,6 +200,7 @@ function butiranInvois_(ctx, data) {
     harga: Number(i.HargaSekelas), bilCuti: Number(i.BilCuti), potongan: Number(i.PotonganCuti), bilDicaj: Number(i.BilKelasDicaj),
     kredit: Number(i.Kredit), rujukan: String(i.RujukanBayaran || ''), tarikhSah: String(i.TarikhSah || ''),
     disahkanOleh: disahOleh ? String(disahOleh.Nama) : '', catatan: String(i.Catatan || ''),
+    adaResit: !!i.PautanResit, resitPada: String(i.ResitDimuatNaik || ''),
     whatsapp: k ? pautanWhatsapp_(i, k, ctx) : []
   });
 }

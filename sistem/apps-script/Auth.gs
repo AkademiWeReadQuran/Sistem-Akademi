@@ -105,6 +105,7 @@ function login_(telefonInput, kataLaluan) {
       token: token,
       nama: String(akaun.Nama),
       role: String(akaun.Role),
+      bahasa: bahasaAkaun_(akaun),
       perluTukarKataLaluan: akaun.PerluTukarKataLaluan === 'YA'
     };
   });

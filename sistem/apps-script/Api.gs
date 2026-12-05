@@ -32,6 +32,7 @@ function senaraiTindakan_() {
         return {
           nama: String(ctx.akaun.Nama),
           role: String(ctx.akaun.Role),
+          bahasa: bahasaAkaun_(ctx.akaun),
           perluTukarKataLaluan: ctx.akaun.PerluTukarKataLaluan === 'YA'
         };
       }
@@ -107,7 +108,17 @@ function senaraiTindakan_() {
     // Fasa 6B: Peperiksaan naik Bintang
     'saya.peperiksaan.mula': { role: [R.GURU], fn: function (d, ctx) { return mulaPeperiksaan_(ctx, d); } },
     'saya.peperiksaan.hantar': { role: [R.GURU], fn: function (d, ctx) { return hantarPeperiksaan_(ctx, d); } },
-    'peperiksaan.keluarga': { role: [R.ADMIN], fn: function (d, ctx) { return peperiksaanKeluarga_(ctx, d); } }
+    'peperiksaan.keluarga': { role: [R.ADMIN], fn: function (d, ctx) { return peperiksaanKeluarga_(ctx, d); } },
+
+    // Fasa 7: Portal Ibu Bapa (keluarga sendiri sahaja) + resit
+    'ib.utama': { role: [R.IBUBAPA], fn: function (d, ctx) { return utamaIbuBapa_(ctx); } },
+    'ib.jadual': { role: [R.IBUBAPA], fn: function (d, ctx) { return jadualIbuBapa_(ctx); } },
+    'ib.batal': { role: [R.IBUBAPA], fn: function (d, ctx) { return batalOlehIbuBapa_(ctx, d); } },
+    'ib.laporan': { role: [R.IBUBAPA], fn: function (d, ctx) { return laporanIbuBapa_(ctx, d); } },
+    'ib.invois': { role: [R.IBUBAPA], fn: function (d, ctx) { return invoisIbuBapa_(ctx); } },
+    'ib.resit': { role: [R.IBUBAPA], fn: function (d, ctx) { return muatNaikResit_(ctx, d); } },
+    'invois.resit': { role: [R.ADMIN], fn: function (d, ctx) { return lihatResit_(ctx, d); } },
+    'invois.resitMenunggu': { role: [R.ADMIN], fn: function () { return resitMenunggu_(); } }
   };
 }
 

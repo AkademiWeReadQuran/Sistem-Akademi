@@ -113,6 +113,21 @@ function setupSheets() {
     });
   }
 
+  // Fasa 7: folder Drive PERIBADI untuk resit bayaran (tidak dikongsi dengan sesiapa)
+  if (!props.getProperty('ID_FOLDER_RESIT')) {
+    const folder = DriveApp.createFolder('WRQ - Resit Bayaran (PERIBADI)');
+    folder.setDescription('Resit dimuat naik ibu bapa melalui Portal. Jangan kongsi folder ini (PDPA).');
+    props.setProperty('ID_FOLDER_RESIT', folder.getId());
+    console.log('✅ Folder resit dicipta: ' + folder.getUrl());
+  } else {
+    try {
+      const folder = DriveApp.getFolderById(props.getProperty('ID_FOLDER_RESIT'));
+      console.log('✅ Folder resit: ' + folder.getName());
+    } catch (e) {
+      console.warn('⚠️ Folder resit tidak dapat dibuka. Padam Script Property ID_FOLDER_RESIT dan jalankan setupSheets semula.');
+    }
+  }
+
   // Bank soalan peperiksaan (subprojek 3) — baca sahaja
   if (!props.getProperty('ID_SHEET_BANK_SOALAN')) props.setProperty('ID_SHEET_BANK_SOALAN', ID_BANK_ASAL);
   try {

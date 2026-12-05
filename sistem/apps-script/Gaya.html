@@ -198,4 +198,11 @@
   .huruf-padanan { font-size: 2.4rem; min-width: 56px; text-align: center; color: var(--hijau); }
   .baris-padanan .btn[aria-pressed="true"] { background: var(--hijau); color: #fff; border-color: var(--hijau); }
   .kotak-guru { margin-top: 14px; background: var(--emas-latar); border: 1px dashed var(--emas); border-radius: 8px; padding: 10px 12px; color: #6B5225; }
+  /* Fasa 7: lencana Bintang (portal ibu bapa) */
+  .baris-lencana { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .lencana-bintang { width: 27px; height: 27px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+    font-size: .8rem; font-weight: 700; background: var(--latar); color: var(--pudar); border: 1px solid var(--garis); }
+  .lencana-bintang.dapat { background: var(--hijau); color: var(--emas); border-color: var(--hijau); font-size: 1rem; }
+  .lencana-bintang.semasa { border: 2px dashed var(--emas); color: var(--hijau); }
+  @media (max-width: 520px) { .grid-angka.kekal-3 { grid-template-columns: repeat(3, 1fr); } .grid-angka.kekal-3 .kad { padding: 10px; } }
 </style>

@@ -57,7 +57,7 @@ Formula utama:
 | 4 | ✅ Dibina 22/11/2026 ([panduan](PANDUAN-FASA4.md)). Invois auto 1hb (tolak cuti & kredit), invois permulaan, sahkan bayaran, WhatsApp hantar/peringatan/hold/terima, hold kelas selepas lewat 14 hari, yuran khas 7+. Muat naik resit → Fasa 7 |
 | 5 | ✅ Dibina 23/11/2026 ([panduan](PANDUAN-FASA5-6.md)). Tuntutan elaun auto 1hb daripada rekod kelas (70%, percubaan jika selesai, bonus admin sahaja), lulus & bayar, amaran guru batal > 3 kali |
 | 6 | **6A ✅ 23/11/2026**: Portal Guru (hari ini, rekod Selesai/Tidak hadir, batal & ganti sendiri, pelajar + telefon ibu bapa, Bintang awal, elaun). **6B ✅ 24/11/2026**: skrin peperiksaan naik Bintang (tab skrin pelajar untuk Meet tanpa jawapan, panel guru, objektif/padanan/lisan, markah dikira di pelayan, auto naik Bintang, had 7 hari, set A→B→C, guna Draf sebelum launch). [Panduan gabungan](PANDUAN-FASA5-6.md) |
-| 7 | Portal Ibu Bapa (+ muat naik resit). ⚠️ Bila siap: maklumkan sesi "1. Website" supaya teks "muat naik resit" dikembalikan di halaman Yuran, Terma dan soalan lazim |
+| 7 | ✅ Dibina 05/12/2026 ([panduan](PANDUAN-FASA7.md)). Portal Ibu Bapa: utama, jadual + batal sendiri (polisi 24 jam) + WhatsApp guru, kad laporan bulanan & lencana, invois + muat naik resit (Drive peribadi), paparan BM/EN. Admin: resit menunggu pengesahan, lihat resit. ⚠️ Selepas diuji: `portal_ibubapa: True` dalam `web/src/content.py` dan kembalikan teks muat naik resit di website |
 | 8 | Tips Tajwid (teks, gambar, video) untuk website |
 | 9 | Laporan (percubaan → aktif, pelajar berisiko), peringatan padam data 6 bulan |
 

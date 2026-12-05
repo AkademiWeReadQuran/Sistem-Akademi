@@ -114,7 +114,7 @@ function skrinLogin(mesejAwal) {
         sibuk(butang, false);
         if (!r.ok) { ruangMesej.replaceChildren(mesej('ralat', r.ralat)); return; }
         simpanToken(r.data.token);
-        S.saya = { nama: r.data.nama, role: r.data.role, perluTukarKataLaluan: r.data.perluTukarKataLaluan };
+        S.saya = { nama: r.data.nama, role: r.data.role, bahasa: r.data.bahasa, perluTukarKataLaluan: r.data.perluTukarKataLaluan };
         laluan();
       });
     }
@@ -192,17 +192,21 @@ function menuIkutRole() {
   if (S.saya.role === 'Guru') {
     return [['utama', 'Hari ini'], ['jadualGuru', 'Jadual'], ['pelajarGuru', 'Pelajar'], ['elaun', 'Elaun'], ['kataLaluan', 'Tukar kata laluan']];
   }
+  if (S.saya.role === 'IbuBapa') {
+    return [['utama', tb('Utama', 'Home')], ['ibJadual', tb('Jadual', 'Schedule')], ['ibLaporan', tb('Kad laporan', 'Report card')],
+      ['ibInvois', tb('Invois', 'Invoices')], ['kataLaluan', tb('Tukar kata laluan', 'Change password')]];
+  }
   return [['utama', 'Utama'], ['kataLaluan', 'Tukar kata laluan']];
 }
 
 function kerangka(isi) {
-  var labelRole = { Admin: 'Admin', Guru: 'Guru', IbuBapa: 'Ibu bapa' }[S.saya.role] || S.saya.role;
+  var labelRole = { Admin: 'Admin', Guru: 'Guru', IbuBapa: tb('Ibu bapa', 'Parent') }[S.saya.role] || S.saya.role;
   return el('div', {},
     el('header', { class: 'bar-atas' }, el('div', { class: 'dalam' },
       el('div', { class: 'nama-sistem' }, 'WeReadQuran ', el('span', {}, 'Portal')),
       el('div', { class: 'ruang' }),
       el('div', { class: 'pengguna' }, S.saya.nama, el('br'), el('small', {}, labelRole)),
-      el('button', { class: 'btn-hantu', onclick: logKeluar }, 'Log keluar'))),
+      el('button', { class: 'btn-hantu', onclick: logKeluar }, tb('Log keluar', 'Log out')))),
     el('nav', { class: 'nav', 'aria-label': 'Menu utama' }, el('div', { class: 'dalam' },
       menuIkutRole().map(function (m) {
         return el('button', { 'aria-current': S.halaman === m[0] ? 'page' : null,
@@ -215,11 +219,20 @@ function halamanUtama() {
   if (S.saya.role === 'Admin') {
     var akan = [
       ['Skrin peperiksaan naik Bintang', 'Fasa 6B'],
-      ['Portal Ibu Bapa', 'Fasa 7'],
       ['Tips Tajwid', 'Fasa 8']
     ];
     var ruangTindakan = el('div', {}, el('p', { class: 'kecil' }, 'Memuatkan…'));
     var ruangLewat = el('div', {});
+    var ruangResit = el('div', {});
+    panggil('invois.resitMenunggu').then(function (r) {
+      if (!r.ok || !r.data.length) return;
+      isiSemula(ruangResit, el('h3', { style: 'margin-top:16px' }, 'Resit menunggu pengesahan'), el('ul', { class: 'senarai' }, r.data.slice(0, 5).map(function (i) {
+        return el('li', { class: 'boleh-klik', onclick: function () { S.halaman = 'invois'; S.inv = { bulan: i.bulan, id: i.invoisId }; laluan(); } },
+          el('span', { class: 'titik titik-2' }),
+          el('div', { class: 'maklumat' }, el('div', {}, el('strong', {}, i.keluarga), ' ', el('span', { class: 'kecil' }, i.noInvois)),
+            el('div', { class: 'kecil teks-tindakan-2' }, 'RM' + i.jumlah.toFixed(2) + ' · resit ' + formatMasa(i.resitPada) + ' · semak bank & sahkan')));
+      })));
+    });
     panggil('peti.senarai').then(function (r) {
       if (!r.ok) { ruangTindakan.replaceChildren(mesej('ralat', r.ralat)); return; }
       ruangTindakan.replaceChildren(panelTindakan(r.data.item, 5));
@@ -249,13 +262,14 @@ function halamanUtama() {
       el('h1', {}, 'Assalamualaikum, ' + S.saya.nama),
       el('div', { class: 'kad' }, el('div', { class: 'kepala-seksyen' }, el('h2', { style: 'margin:0' }, 'Perlu tindakan hari ini'),
         el('button', { class: 'btn btn-kedua btn-kecil', onclick: function () { S.halaman = 'peti'; S.peti.kunci = null; laluan(); } }, 'Buka peti masuk')),
-        ruangTindakan, ruangLewat, ruangLain),
+        ruangTindakan, ruangResit, ruangLewat, ruangLain),
       el('h2', { style: 'margin-top:24px' }, 'Akan datang'),
       el('div', { class: 'grid' }, akan.map(function (a) {
         return el('div', { class: 'kad kad-akan' }, el('h3', {}, a[0]), el('p', { class: 'kecil' }, a[1]));
       })));
   }
   if (S.saya.role === 'Guru') return halamanHariIniGuru();
+  if (S.saya.role === 'IbuBapa') return halamanUtamaIb();
   return el('div', { class: 'kad' },
     el('h1', {}, 'Assalamualaikum, ' + S.saya.nama),
     el('p', {}, S.saya.role === 'Guru'
@@ -1330,7 +1344,9 @@ function butiranInvois(id) {
             laluan();
           });
         } }, medan('Rujukan bayaran (pilihan)', rujukan), bSah),
-        el('p', { style: 'margin:12px 0 0' }, el('button', { type: 'button', class: 'btn btn-kedua btn-kecil', disabled: true, title: 'Dibuka bersama Portal Ibu Bapa' }, '🔒 Muat naik resit (Fasa 7)'))));
+        el('div', { style: 'margin:12px 0 0' }, d.adaResit
+          ? [el('p', { class: 'kecil' }, '📎 Resit dimuat naik ibu bapa ' + formatMasa(d.resitPada) + '. Semak dengan akaun bank sebelum sahkan.'), butangLihatResit(d.invoisId)]
+          : el('p', { class: 'kecil' }, 'Ibu bapa belum muat naik resit melalui portal.'))));
       var lain = [];
       if (d.bolehHold) {
         lain.push(butangDuaKali('Hold kelas berbaki', 'btn-bahaya', function (b) {
@@ -1358,7 +1374,8 @@ function butiranInvois(id) {
     } else {
       tindakan.push(el('div', { class: 'kad' }, el('h2', {}, 'Bayaran'),
         el('p', {}, 'Disahkan ' + formatMasa(d.tarikhSah) + (d.disahkanOleh ? ' oleh ' + d.disahkanOleh : '') + '.'),
-        d.rujukan ? el('p', { class: 'kecil' }, 'Rujukan: ' + d.rujukan) : null));
+        d.rujukan ? el('p', { class: 'kecil' }, 'Rujukan: ' + d.rujukan) : null,
+        d.adaResit ? butangLihatResit(d.invoisId) : null));
     }
 
     isiSemula(ruang, el('div', {},
@@ -1962,6 +1979,288 @@ function kadPeperiksaanKeluarga(keluargaId) {
   return kad;
 }
 
+// ------------------------------------------------------------ FASA 7: PORTAL IBU BAPA
+
+/** Teks ikut bahasa kelas keluarga (BM / EN). */
+function tb(bm, en) { return S.saya && S.saya.bahasa === 'EN' ? en : bm; }
+var HARI_EN = { Ahad: 'Sunday', Isnin: 'Monday', Selasa: 'Tuesday', Rabu: 'Wednesday', Khamis: 'Thursday', Jumaat: 'Friday', Sabtu: 'Saturday' };
+function hariTb(h) { return tb(h, HARI_EN[h] || h); }
+function bulanTb(b) {
+  if (!S.saya || S.saya.bahasa !== 'EN') return namaBulan(b);
+  var n = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var p = String(b).slice(0, 7).split('-'); return n[+p[1] - 1] + ' ' + p[0];
+}
+var LABEL_SESI_IB = {
+  Dijadual: ['Dijadual', 'Scheduled'], Selesai: ['Selesai', 'Completed'], TidakHadir: ['Tidak hadir', 'Absent'],
+  BatalPelajar: ['Dibatalkan (anda)', 'Cancelled (you)'], BatalGuru: ['Dibatalkan (guru)', 'Cancelled (teacher)'],
+  Cuti: ['Cuti akademi', 'Academy holiday'], Ditangguh: ['Hold', 'On hold']
+};
+function cipSesiIb(x) {
+  var kelas = { Dijadual: 'cip-baru', Selesai: 'cip-aktif', Cuti: 'cip-tidak', TidakHadir: 'cip-proses' }[x.status] || 'cip-batal';
+  var l = LABEL_SESI_IB[x.status];
+  return el('span', { class: 'cip ' + kelas }, l ? tb(l[0], l[1]) : x.status);
+}
+function cipJenisIb(j) {
+  if (j === 'Biasa') return null;
+  return el('span', { class: 'cip ' + (j === 'Percubaan' ? 'cip-bintang' : 'cip-proses') }, j === 'Percubaan' ? tb('Percubaan', 'Trial') : tb('Kelas ganti', 'Replacement'));
+}
+function cipInvoisIb(i) {
+  if (i.status === 'Disahkan') return el('span', { class: 'cip cip-aktif' }, tb('Dibayar', 'Paid'));
+  if (i.ditangguh) return el('span', { class: 'cip cip-batal' }, tb('Kelas di-hold', 'Classes on hold'));
+  if (i.adaResit) return el('span', { class: 'cip cip-proses' }, tb('Resit dihantar, menunggu semakan', 'Receipt sent, awaiting check'));
+  if (i.hariLewat > 0) return el('span', { class: 'cip cip-batal' }, tb('Lewat ' + i.hariLewat + ' hari', i.hariLewat + ' days late'));
+  return el('span', { class: 'cip cip-baru' }, tb('Belum bayar', 'Unpaid'));
+}
+
+/** Baris lencana Bintang 1–10: yang sudah dilepasi berwarna emas, semasa bergaris. */
+function barisLencana(a) {
+  if (!a.bintang) return el('p', { class: 'kecil' }, tb('Bintang akan ditetapkan guru selepas kelas percubaan.', 'The teacher will set the Star level after the trial class.'));
+  var ada = {};
+  a.lencana.forEach(function (n) { ada[n] = true; });
+  var bulat = [];
+  for (var n = 1; n <= 10; n++) {
+    var kelas = ada[n] ? 'lencana-bintang dapat' : (n === a.bintang && !a.graduasi ? 'lencana-bintang semasa' : 'lencana-bintang');
+    bulat.push(el('span', { class: kelas, title: 'Bintang ' + n }, ada[n] ? '★' : String(n)));
+  }
+  return el('div', {},
+    el('div', { class: 'baris-lencana', 'aria-label': tb('Lencana Bintang', 'Star badges') }, bulat),
+    el('p', { class: 'kecil', style: 'margin:6px 0 0' }, a.graduasi
+      ? tb('Tahniah, sudah tamat Bintang 10.', 'Congratulations, Star 10 completed.')
+      : tb('Sedang belajar Bintang ' + a.bintang + '. Naik Bintang melalui peperiksaan bersama guru.', 'Currently on Star ' + a.bintang + '. Move up through an exam with the teacher.')));
+}
+
+function halamanUtamaIb() {
+  var ruang = el('div', {}, el('p', { class: 'kecil' }, tb('Memuatkan…', 'Loading…')));
+  panggil('ib.utama', {}).then(function (r) {
+    if (!r.ok) { ruang.replaceChildren(mesej('ralat', r.ralat)); return; }
+    var d = r.data;
+    var s = d.seterusnya;
+    isiSemula(ruang,
+      d.belumBayar.length ? el('div', { class: 'kad' }, el('h2', {}, tb('Invois belum bayar', 'Unpaid invoices')),
+        el('ul', { class: 'senarai' }, d.belumBayar.map(function (i) {
+          return el('li', { class: 'boleh-klik', onclick: function () { S.halaman = 'ibInvois'; laluan(); } },
+            el('div', { class: 'maklumat' }, el('div', {}, el('strong', {}, i.noInvois), ' ', cipInvoisIb(i)),
+              el('div', { class: 'kecil' }, bulanTb(i.bulan) + ' · ' + rm(i.jumlah) + ' · ' + tb('tarikh akhir ', 'due ') + tarikhPapar(i.tarikhAkhir))));
+        }))) : null,
+      el('div', { class: 'kad' }, el('h2', {}, tb('Kelas seterusnya', 'Next class')),
+        s ? [el('p', { style: 'margin:0 0 8px' }, el('strong', {}, hariTb(s.hari) + ', ' + tarikhPapar(s.tarikh)), ' · ' + s.masa + '–' + s.tamat + ' ', cipJenisIb(s.jenis)),
+          d.guru ? el('p', { class: 'kecil' }, tb('Guru: ', 'Teacher: ') + d.guru.nama) : null,
+          el('div', { class: 'tindakan' },
+            d.guru && d.guru.meet ? el('a', { class: 'btn btn-utama btn-kecil', href: d.guru.meet, target: '_blank', rel: 'noopener noreferrer' }, tb('Buka Google Meet', 'Open Google Meet')) : null,
+            el('button', { class: 'btn btn-kedua btn-kecil', onclick: function () { S.halaman = 'ibJadual'; laluan(); } }, tb('Lihat jadual', 'View schedule')))]
+          : el('p', { class: 'kecil' }, tb('Tiada kelas dijadualkan buat masa ini.', 'No classes scheduled at the moment.'))),
+      d.kredit ? mesej('ok', tb('Kredit ' + rm(d.kredit) + ' akan ditolak dalam invois akan datang.', 'Credit of ' + rm(d.kredit) + ' will be deducted from your next invoice.')) : null,
+      el('h2', { style: 'margin-top:24px' }, tb('Anak', 'Children')),
+      d.anak.length ? d.anak.map(function (a) {
+        return el('div', { class: 'kad' },
+          el('div', {}, el('strong', {}, a.nama), ' ', a.status === 'Percubaan' ? el('span', { class: 'cip cip-baru' }, tb('Percubaan', 'Trial')) : null,
+            a.bintang ? el('span', { class: 'cip cip-bintang' }, '★ ' + tb('Bintang ', 'Star ') + a.bintang) : null),
+          barisLencana(a));
+      }) : el('p', { class: 'kecil' }, tb('Belum ada anak berdaftar.', 'No children registered yet.')));
+  });
+  return el('div', {}, el('h1', {}, 'Assalamualaikum, ' + S.saya.nama), ruang);
+}
+
+/** Kad satu sesi untuk ibu bapa, dengan borang batal. */
+function kadSesiIb(x, meet) {
+  var kad = el('div', { class: 'kad kad-sesi' });
+  var m = el('div', {});
+  function lukis() {
+    var hariIni = x.tarikh === kiniTempatan().slice(0, 10);
+    isiSemula(kad,
+      el('div', { class: 'kepala-sesi' }, el('div', { class: 'masa-sesi' }, x.masa, el('br'), el('span', { class: 'kecil' }, x.tamat)),
+        el('div', { class: 'maklumat' }, el('div', {}, el('strong', {}, hariTb(x.hari) + ', ' + tarikhPapar(x.tarikh)), cipJenisIb(x.jenis), cipSesiIb(x)),
+          el('div', { class: 'kecil' }, x.minit + tb(' minit', ' minutes') +
+            (x.status === 'BatalPelajar' && x.pilihan === 'Kredit' ? tb(' · kredit ke bulan depan', ' · credit to next month') : '') +
+            ((x.status === 'BatalPelajar' || x.status === 'BatalGuru') && x.pilihan === 'Ganti' ? tb(' · kelas ganti akan diatur guru', ' · teacher will arrange a replacement') : '')))),
+      m,
+      x.bolehBatal ? el('div', { class: 'tindakan' },
+        hariIni && meet ? el('a', { class: 'btn btn-utama btn-kecil', href: meet, target: '_blank', rel: 'noopener noreferrer' }, tb('Buka Google Meet', 'Open Google Meet')) : null,
+        el('button', { class: 'btn btn-bahaya btn-kecil', onclick: borangBatal }, tb('Batal kelas', 'Cancel class'))) : null);
+  }
+  function borangBatal() {
+    var cukup = x.jamSebelum >= 24 && x.jenis !== 'Percubaan';
+    var sebab = inputTeks('', { maxlength: 300, placeholder: tb('Sebab (cth: anak demam)', 'Reason (e.g. child is unwell)') });
+    var pil = cukup ? pilihan([['Ganti', tb('Kelas ganti dalam bulan ini', 'Replacement class this month')], ['Kredit', tb('Kredit ke invois bulan depan', 'Credit to next month\'s invoice')]], 'Ganti') : null;
+    var nota = x.jenis === 'Percubaan'
+      ? tb('Kelas percubaan akan dibatalkan. Admin akan hubungi anda untuk tarikh baharu.', 'The trial class will be cancelled. Admin will contact you for a new date.')
+      : (cukup
+        ? tb('Notis lebih 24 jam: anda boleh pilih kelas ganti atau kredit.', 'More than 24 hours\' notice: you may choose a replacement class or credit.')
+        : tb('Notis kurang 24 jam: tiada kredit. Guru akan atur kelas ganti dalam bulan yang sama.', 'Less than 24 hours\' notice: no credit. The teacher will arrange a replacement class within the same month.'));
+    var b = butangDuaKali(tb('Sahkan batal', 'Confirm cancel'), 'btn-bahaya', function (bb) {
+      sibuk(bb, true);
+      panggil('ib.batal', { sesiId: x.sesiId, catatan: sebab.value, pilihan: pil ? pil.value : '' }).then(function (r) {
+        sibuk(bb, false);
+        if (!r.ok) { m.replaceChildren(mesej('ralat', r.ralat)); return; }
+        isiSemula(kad, mesej('ok', tb('Kelas dibatalkan. ' + r.data.keterangan, 'Class cancelled. ' +
+          ({ Kredit: 'Credit of ' + rm(r.data.kredit) + ' goes to next month\'s invoice.', Ganti: 'The teacher will arrange a replacement class this month.' }[r.data.pilihan] || ''))),
+          r.data.whatsapp ? [el('p', {}, el('strong', {}, tb('Langkah terakhir: maklumkan guru melalui WhatsApp.', 'Last step: let the teacher know on WhatsApp.'))),
+            el('div', { class: 'tindakan' }, el('a', { class: 'btn btn-wa', href: r.data.whatsapp, target: '_blank', rel: 'noopener noreferrer' }, tb('WhatsApp guru', 'WhatsApp teacher')),
+              el('button', { class: 'btn btn-kedua btn-kecil', onclick: laluan }, tb('Selesai', 'Done')))]
+            : [el('p', { class: 'kecil' }, tb('Sila maklumkan admin melalui WhatsApp.', 'Please inform the admin on WhatsApp.')),
+              el('div', { class: 'tindakan' }, el('a', { class: 'btn btn-wa', href: 'https://wa.me/' + WA_ADMIN, target: '_blank', rel: 'noopener noreferrer' }, 'WhatsApp admin'),
+                el('button', { class: 'btn btn-kedua btn-kecil', onclick: laluan }, tb('Selesai', 'Done')))]);
+      });
+    });
+    isiSemula(kad, el('strong', {}, tb('Batal kelas ', 'Cancel class on ') + hariTb(x.hari) + ' ' + tarikhPapar(x.tarikh) + ' ' + x.masa), m,
+      el('p', { class: 'kecil' }, nota), medan(tb('Sebab', 'Reason'), sebab), pil ? medan(tb('Pilihan', 'Option'), pil) : null,
+      el('div', { class: 'tindakan' }, b, el('button', { type: 'button', class: 'btn btn-kedua btn-kecil', onclick: lukis }, tb('Kembali', 'Back'))));
+  }
+  lukis();
+  return kad;
+}
+
+function halamanJadualIb() {
+  var ruang = el('div', {}, el('p', { class: 'kecil' }, tb('Memuatkan…', 'Loading…')));
+  panggil('ib.jadual', {}).then(function (r) {
+    if (!r.ok) { ruang.replaceChildren(mesej('ralat', r.ralat)); return; }
+    var d = r.data;
+    var depan = d.sesi.filter(function (x) { return x.tarikh >= d.hariIni; });
+    var lepas = d.sesi.filter(function (x) { return x.tarikh < d.hariIni; }).reverse();
+    isiSemula(ruang,
+      d.guru ? el('p', { class: 'kecil' }, tb('Guru: ', 'Teacher: ') + d.guru + tb(' · Semua masa dalam waktu Malaysia (MYT).', ' · All times are Malaysia time (MYT).')) : null,
+      el('h2', {}, tb('Akan datang', 'Upcoming')),
+      depan.length ? depan.map(function (x) { return kadSesiIb(x, d.meet); }) : el('p', { class: 'kecil' }, tb('Tiada kelas akan datang.', 'No upcoming classes.')),
+      lepas.length ? [el('h2', { style: 'margin-top:24px' }, tb('30 hari lepas', 'Past 30 days')), lepas.map(function (x) { return kadSesiIb(x, d.meet); })] : null,
+      el('p', { class: 'kecil' }, tb('Polisi: batal ≥ 24 jam sebelum kelas boleh pilih kelas ganti atau kredit. Batal < 24 jam: tiada kredit, kelas ganti diatur guru dalam bulan yang sama.',
+        'Policy: cancel ≥ 24 hours before class to choose a replacement or credit. Less than 24 hours: no credit, the teacher arranges a replacement within the same month.')));
+  });
+  return el('div', {}, el('h1', {}, tb('Jadual kelas', 'Class schedule')), ruang);
+}
+
+S.ibLaporan = { bulan: null };
+function halamanLaporanIb() {
+  var ruang = el('div', {}, el('p', { class: 'kecil' }, tb('Memuatkan…', 'Loading…')));
+  panggil('ib.laporan', { bulan: S.ibLaporan.bulan || '' }).then(function (r) {
+    if (!r.ok) { ruang.replaceChildren(mesej('ralat', r.ralat)); return; }
+    var d = r.data;
+    S.ibLaporan.bulan = d.bulan;
+    var h = d.kehadiran;
+    var nav = el('div', { class: 'nav-bulan' },
+      el('button', { class: 'btn btn-kedua btn-kecil', 'aria-label': tb('Bulan sebelum', 'Previous month'), onclick: function () { S.ibLaporan.bulan = tambahBulan(d.bulan, -1); laluan(); } }, '←'),
+      el('strong', {}, bulanTb(d.bulan)),
+      d.bulan < d.bulanKini ? el('button', { class: 'btn btn-kedua btn-kecil', 'aria-label': tb('Bulan seterusnya', 'Next month'), onclick: function () { S.ibLaporan.bulan = tambahBulan(d.bulan, 1); laluan(); } }, '→') : null);
+    isiSemula(ruang, nav,
+      d.bulan === d.bulanKini ? mesej('emas', tb('Bulan ini masih berjalan. Laporan lengkap pada akhir bulan.', 'This month is still in progress. The full report is ready at month end.')) : null,
+      el('div', { class: 'grid-angka kekal-3' },
+        [[tb('Hadir', 'Attended'), h.selesai], [tb('Tidak hadir', 'Absent'), h.tidakHadir], [tb('Dibatalkan', 'Cancelled'), h.batalPelajar + h.batalGuru]].map(function (x) {
+          return el('div', { class: 'kad angka' }, el('div', { class: 'kecil' }, x[0]), el('div', { class: 'angka-besar' }, x[1]));
+        })),
+      (h.cuti || h.akanDatang || h.ditangguh) ? el('p', { class: 'kecil' }, [h.cuti ? tb('Cuti akademi: ', 'Academy holiday: ') + h.cuti : '',
+        h.akanDatang ? tb('Akan datang: ', 'Upcoming: ') + h.akanDatang : '', h.ditangguh ? tb('Hold: ', 'On hold: ') + h.ditangguh : ''].filter(String).join(' · ')) : null,
+      d.anak.map(function (a) {
+        return el('div', { class: 'kad' }, el('h2', {}, a.nama), barisLencana(a),
+          a.peperiksaan.length ? el('ul', { class: 'senarai', style: 'margin-top:8px' }, a.peperiksaan.map(function (p) {
+            return el('li', {}, el('div', { class: 'maklumat' }, el('div', {}, tb('Peperiksaan Bintang ', 'Star exam ') + p.bintang + ' · ' + tarikhPapar(p.tarikh) + ' · ' + p.jumlah + '/20 ',
+              el('span', { class: 'cip ' + (p.keputusan === 'Lulus' ? 'cip-aktif' : 'cip-proses') }, p.keputusan === 'Lulus' ? tb('Lulus', 'Passed') : tb('Cuba lagi', 'Try again')))));
+          })) : null);
+      }),
+      el('div', { class: 'kad' }, el('h2', {}, tb('Catatan guru', 'Teacher\'s notes')),
+        d.catatan.length ? el('ul', { class: 'senarai' }, d.catatan.map(function (c) {
+          return el('li', {}, el('div', { class: 'maklumat' }, el('div', { class: 'kecil' }, tarikhPapar(c.tarikh)), el('div', {}, c.teks)));
+        })) : el('p', { class: 'kecil' }, tb('Tiada catatan bulan ini.', 'No notes this month.'))));
+  });
+  return el('div', {}, el('h1', {}, tb('Kad laporan', 'Report card')), ruang);
+}
+
+/** Sediakan fail resit: gambar dikecilkan ke JPEG (≤1600px), PDF dihantar terus. Had 5MB. */
+function sediaResit(fail) {
+  return new Promise(function (selesai, gagal) {
+    var HAD = 5 * 1024 * 1024;
+    function baca(blob, mime) {
+      if (blob.size > HAD) { gagal(tb('Fail melebihi 5MB.', 'File is larger than 5MB.')); return; }
+      var fr = new FileReader();
+      fr.onload = function () { selesai({ mime: mime, data: String(fr.result).split(',')[1] }); };
+      fr.onerror = function () { gagal(tb('Fail tidak dapat dibaca.', 'Could not read the file.')); };
+      fr.readAsDataURL(blob);
+    }
+    if (fail.type === 'application/pdf') { baca(fail, 'application/pdf'); return; }
+    var url = URL.createObjectURL(fail);
+    var img = new Image();
+    img.onload = function () {
+      var skala = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+      var c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * skala); c.height = Math.round(img.naturalHeight * skala);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(function (b) { if (b) baca(b, 'image/jpeg'); else gagal(tb('Gambar tidak dapat diproses.', 'Could not process the image.')); }, 'image/jpeg', 0.85);
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); gagal(tb('Format gambar tidak disokong. Cuba tangkap layar resit atau guna JPG/PNG/PDF.', 'Image format not supported. Try a screenshot of the receipt, or use JPG/PNG/PDF.')); };
+    img.src = url;
+  });
+}
+
+function borangResit(i) {
+  var m = el('div', {});
+  var input = el('input', { type: 'file', accept: 'image/*,application/pdf' });
+  var b = el('button', { type: 'button', class: 'btn btn-utama btn-kecil' }, i.adaResit ? tb('Hantar resit baharu', 'Send new receipt') : tb('Hantar resit', 'Send receipt'));
+  b.addEventListener('click', function () {
+    m.replaceChildren();
+    if (!input.files || !input.files[0]) { m.replaceChildren(mesej('ralat', tb('Pilih gambar atau PDF resit dahulu.', 'Choose a receipt photo or PDF first.'))); return; }
+    sibuk(b, true, tb('Memuat naik…', 'Uploading…'));
+    sediaResit(input.files[0]).then(function (f) {
+      return panggil('ib.resit', { invoisId: i.invoisId, mime: f.mime, data: f.data });
+    }).then(function (r) {
+      sibuk(b, false);
+      if (!r.ok) { m.replaceChildren(mesej('ralat', r.ralat)); return; }
+      m.replaceChildren(mesej('ok', tb('Resit diterima. Admin akan sahkan bayaran dan maklumkan anda.', 'Receipt received. The admin will confirm the payment and let you know.')));
+      setTimeout(laluan, 2500);
+    }, function (ralat) { sibuk(b, false); m.replaceChildren(mesej('ralat', String(ralat))); });
+  });
+  return el('div', { style: 'margin-top:12px' },
+    i.adaResit ? el('p', { class: 'kecil' }, tb('Resit dihantar ', 'Receipt sent ') + formatMasa(i.resitPada) + tb('. Menunggu pengesahan admin.', '. Awaiting admin confirmation.')) : null,
+    m, medan(tb('Gambar atau PDF resit (maks 5MB)', 'Receipt photo or PDF (max 5MB)'), input), b);
+}
+
+function halamanInvoisIb() {
+  var ruang = el('div', {}, el('p', { class: 'kecil' }, tb('Memuatkan…', 'Loading…')));
+  panggil('ib.invois', {}).then(function (r) {
+    if (!r.ok) { ruang.replaceChildren(mesej('ralat', r.ralat)); return; }
+    var d = r.data;
+    var bank = [d.bank.nama, d.bank.noAkaun, d.bank.pemegang].filter(String);
+    isiSemula(ruang,
+      bank.length ? el('div', { class: 'kad' }, el('h2', {}, tb('Bayar ke', 'Pay to')), bank.map(function (x, n) { return el('div', n === 1 ? { style: 'font-weight:700;font-size:1.1rem' } : {}, x); }),
+        el('p', { class: 'kecil', style: 'margin:8px 0 0' }, tb('Selepas pindahan bank, muat naik resit pada invois di bawah.', 'After the bank transfer, upload the receipt on the invoice below.'))) : null,
+      d.kredit.length ? el('div', { class: 'kad' }, el('h2', {}, tb('Kredit', 'Credit')), el('ul', { class: 'senarai' }, d.kredit.map(function (c) {
+        return el('li', {}, el('div', { class: 'maklumat' }, el('div', {}, rm(c.amaun) + tb(' · ditolak dalam invois ', ' · deducted in ') + bulanTb(c.bulanGuna)), el('div', { class: 'kecil' }, c.sebab)));
+      }))) : null,
+      d.invois.length ? d.invois.map(function (i) {
+        return el('div', { class: 'kad' },
+          el('div', { class: 'kepala-seksyen' }, el('h2', { style: 'margin:0' }, bulanTb(i.bulan)), cipInvoisIb(i)),
+          el('p', { class: 'kecil' }, i.noInvois + ' · ' + tb('tarikh akhir ', 'due ') + tarikhPapar(i.tarikhAkhir)),
+          el('table', { class: 'jadual-invois' }, el('tbody', {}, i.butiran.map(function (b) { return el('tr', {}, el('td', {}, b)); }),
+            el('tr', { class: 'jumlah' }, el('td', {}, tb('Jumlah ', 'Total ') + rm(i.jumlah))))),
+          i.ditangguh ? mesej('emas', tb('Kelas berbaki bulan ini di-hold sehingga bayaran disahkan.', 'Remaining classes this month are on hold until payment is confirmed.')) : null,
+          i.status === 'Belum bayar' ? borangResit(i) : null);
+      }) : el('p', { class: 'kecil' }, tb('Belum ada invois.', 'No invoices yet.')));
+  });
+  return el('div', {}, el('h1', {}, tb('Invois & bayaran', 'Invoices & payments')), ruang);
+}
+
+/** Admin: papar resit yang dimuat naik ibu bapa (gambar dalam halaman, PDF sebagai muat turun). */
+function butangLihatResit(invoisId) {
+  var ruang = el('div', {});
+  var b = el('button', { type: 'button', class: 'btn btn-kedua btn-kecil' }, 'Lihat resit');
+  b.addEventListener('click', function () {
+    sibuk(b, true);
+    panggil('invois.resit', { invoisId: invoisId }).then(function (r) {
+      sibuk(b, false);
+      if (!r.ok) { ruang.replaceChildren(mesej('ralat', r.ralat)); return; }
+      var d = r.data;
+      var drive = el('a', { href: d.url, target: '_blank', rel: 'noopener noreferrer', class: 'kecil' }, 'Buka dalam Google Drive (akaun akademi)');
+      if (/^image\//.test(d.mime)) {
+        isiSemula(ruang, el('img', { src: 'data:' + d.mime + ';base64,' + d.data, alt: 'Resit', style: 'max-width:100%;border:1px solid var(--garis);border-radius:8px;margin-top:8px' }), el('p', {}, drive));
+      } else {
+        var bait = atob(d.data); var arr = new Uint8Array(bait.length);
+        for (var n = 0; n < bait.length; n++) arr[n] = bait.charCodeAt(n);
+        var url = URL.createObjectURL(new Blob([arr], { type: d.mime }));
+        isiSemula(ruang, el('p', {}, el('a', { class: 'btn btn-kedua btn-kecil', href: url, download: d.nama }, 'Muat turun ' + d.nama)), el('p', {}, drive));
+      }
+    });
+  });
+  return el('div', {}, b, ruang);
+}
+
 // ------------------------------------------------------------ LALUAN
 
 function laluan() {
@@ -1971,7 +2270,8 @@ function laluan() {
   if (S.saya.role === 'Guru') dibenarkan.push('peperiksaan');
   if (dibenarkan.indexOf(S.halaman) < 0) S.halaman = 'utama';
   var isi = { utama: halamanUtama, peti: halamanPeti, jadual: halamanJadual, invois: halamanInvois, tuntutan: halamanTuntutan, peperiksaan: halamanPeperiksaan,
-    jadualGuru: halamanJadualGuru, pelajarGuru: halamanPelajarGuru, elaun: halamanElaunGuru, keluarga: halamanKeluarga, guru: halamanGuru, admin: halamanAdmin, kataLaluan: halamanKataLaluan }[S.halaman]();
+    jadualGuru: halamanJadualGuru, pelajarGuru: halamanPelajarGuru, elaun: halamanElaunGuru,
+    ibJadual: halamanJadualIb, ibLaporan: halamanLaporanIb, ibInvois: halamanInvoisIb, keluarga: halamanKeluarga, guru: halamanGuru, admin: halamanAdmin, kataLaluan: halamanKataLaluan }[S.halaman]();
   paparkan(kerangka(isi));
 }
 
