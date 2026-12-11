@@ -46,11 +46,11 @@ Satu web app Apps Script untuk Admin, Guru dan Ibu bapa. Pelan penuh: [`sistem/d
 "Andaian" = kod ada panduan pasang tetapi saya tak dapat sahkan dari sini (Sheet sistem dalam akaun Google akademi, bukan akaun yang disambung ke Claude). Pengasas perlu sahkan.
 
 ### 2.3 Silibus, Modul & Peperiksaan (`silibus/`)
-Status penuh: [`silibus/docs/STATUS-SILIBUS-MODUL.md`](../silibus/docs/STATUS-SILIBUS-MODUL.md).
+Handover partner: [`silibus/docs/HANDOVER-SILIBUS.md`](../silibus/docs/HANDOVER-SILIBUS.md). Sejarah: [`silibus/docs/STATUS-SILIBUS-MODUL.md`](../silibus/docs/STATUS-SILIBUS-MODUL.md).
 
 | Bintang | Topik | Modul Canva | Game harian | Peperiksaan (3 set × 20 soalan) |
 |---|---|---|---|---|
-| B1 | Huruf & makhraj | 🟡 Design `DAHZKUP_kIs`, **73 halaman** (dikemas kini 11/12/2026 oleh scheduled task malam) | ✅ #01–#10 | ✅ Draf A/B/C |
+| B1 | Huruf & makhraj | 🟡 Design `DAHZKUP_kIs`, 73 halaman: #01–#08 siap (#08 Kenal Kerongkong dibina auto), #09–#13 belum, 2 placeholder gambar 3D (hlm 59, 67) | ✅ #01–#10 | ✅ Draf A/B/C |
 | B2 | Huruf berbaris, tanwin, sukun | ❌ | ✅ #01–#10 | ✅ Draf A/B/C (disahkan 23/11) |
 | B3 | Berbaris + mad | ❌ | ✅ #01–#10 | ✅ Draf A/B/C |
 | B4 | Satu perkataan | ❌ | 🟡 #01–#06 (game harian sedang berjalan) | ✅ Draf A/B/C |
@@ -80,7 +80,7 @@ Status penuh: [`silibus/docs/STATUS-SILIBUS-MODUL.md`](../silibus/docs/STATUS-SI
 | 2 | Buka label "Log Masuk" di website | Claude / partner | Selepas #1 lulus: `web/src/content.py` → `"portal_ibubapa": True`, push ke `main` |
 | 3 | Peperiksaan B5–B10 (3 set setiap satu) | Claude draf, pengasas semak | Ikut corak `silibus/scripts/jana_b4.py`. Perlu keputusan dulu: fathah berdiri, kasrah berdiri, dhommah terbalik diajar di Bintang mana |
 | 4 | Semak draf peperiksaan B1–B4 dan tukar Status → `Disahkan` | Pengasas | Selepas launch hanya soalan Disahkan dipakai |
-| 5 | Modul Canva B1: semak halaman yang dibina auto oleh scheduled task | Pengasas | Buka design `DAHZKUP_kIs`, semak halaman selepas hlm 66 |
+| 5 | Modul Canva B1: semak #08 (hlm 66–72, dibina auto), isi gambar 3D hlm 59 & 67, siapkan #09–#13 | Partner silibus | Buka design `DAHZKUP_kIs` |
 | 6 | Modul Canva B2–B6 (kanak-kanak) | Scheduled task + pengasas approve | Bergantung pada scheduled task "Modul Bintang Akademi" |
 | 7 | Uji sistem penuh dengan data palsu + seorang guru | Pengasas + partner | Uji aliran: pendaftaran → percubaan → keluarga aktif → jadual → invois → rekod kelas → elaun → peperiksaan |
 | 8 | Beli domain, sambung ke website, semak og:image | Pengasas | Kemudian `sudah_launch = True` pada hari launch |
