@@ -2,6 +2,8 @@
 
 Semua subprojek akademi dalam satu repo.
 
+**Mula di sini:** [`docs/PROJEK-AKADEMI.md`](docs/PROJEK-AKADEMI.md) — status semua subprojek, kerja tertangguh dan panduan handover. Pautan semua bahan luar repo: [`docs/INVENTORI-BAHAN.md`](docs/INVENTORI-BAHAN.md).
+
 | Folder | Isi | Asal |
 |---|---|---|
 | [`web/`](web) | Website statik BM/EN (jana dengan `python3 build.py`) | `wereadquran-web` |
