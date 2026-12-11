@@ -46,6 +46,71 @@ Silibus dah lengkap di atas kertas dan peperiksaan didraf hampir separuh. Yang p
 ## 4. Keputusan yang menyekat kerja
 1. Fathah berdiri, kasrah berdiri, dhommah terbalik: diajar di Bintang mana? (menghalang peperiksaan B5 ke atas)
 2. Draf Adab B6: lulus atau ubah?
+3. Kedalaman sifat huruf B9 dan susunan B8 #6–#7 / B9 (lihat 4A).
+
+## 4A. Perincian topik B6–B9 (ikut Al-Tajwid Al-Musawwar)
+Sumber: artifact "Peta Silibus Bintang" (06/11/2026), disusun dari tab Susunan Topik, Peta Bintang dan Perbandingan dalam Sheet `Perbandingan_Silibus_Tajwid_vs_Akademi` / Excel `Silibus_Tajwid_Peta_Bintang_Kemas.xlsx`. Semua **Teori** kecuali yang ditanda Praktikal.
+
+### B6 — Al-Fatihah & Juz 30 (16 topik · bab 2, 3, 4, 15, 16, 17 · ms 8–29, 196–231)
+| # | Topik | Rujukan |
+|---|---|---|
+| 1 | Bacaan Fatihah, Juz 30 hingga khatam, kemudian Juz 1 (**Praktikal**) | Mushaf |
+| 2 | Pengenalan Al-Quran: definisi, mutawatir, peringkat penulisan, penyampaian lisan | Bab 2 · ms 8–12 |
+| 3 | Definisi tajwid dan perbahasan utama | Bab 3 · ms 17–18 |
+| 4 | Adab membaca Al-Quran | Tiada dalam buku · draf `DRAF-ADAB-MEMBACA-QURAN-B6.md` |
+| 5 | Kesalahan bacaan: lahn jali dan khafi | Bab 3 · ms 18–19 |
+| 6 | Hukum berpegang dengan tajwid | Bab 3 · ms 20–21 |
+| 7 | Tahap kelajuan bacaan (dipindah dari B10) | Bab 3 · ms 22–23 |
+| 8 | Isti'azah (ta'awwudz) dan basmalah | Bab 4 · ms 24–26 |
+| 9 | Basmalah antara dua surah | Bab 4 · ms 26–29 |
+| 10 | Cara berhenti: waqaf pada akhir perkataan dan perkataan bertanwin (disahkan 02/11/2026) | Bab 16 · ms 222–223 |
+| 11 | Jenis waqaf: tam, kafi, hasan, qabih | Bab 15 · ms 196–199 |
+| 12 | Tanda-tanda waqaf dalam mushaf | Bab 15 · ms 200–202 |
+| 13 | Waqaf ikhtibari/idhtirori dan kaitan rasm | Bab 15 · ms 203–209 |
+| 14 | Cara mula: jenis ibtida' (tam, kafi, hasan, qabih) | Bab 15 · ms 212–215 |
+| 15 | Hamzah wasal: kata kerja, kata nama, kata hubung | Bab 17 · ms 224–228 |
+| 16 | Hamzah qat'ie dan pertemuan dengan hamzah wasal | Bab 17 · ms 229–231 |
+
+### B7 — Hukum Nun & Mim (8 topik · bab 8, 10, 11 · ms 73–75, 85–87, 124–153)
+| # | Topik | Rujukan |
+|---|---|---|
+| 1 | Nun dan mim bertasydid | Bab 11 · ms 128 |
+| 2 | Hukum mim sakinah | Bab 11 · ms 128–135 |
+| 3 | Nun sakinah & tanwin: izhar, idgham, iqlab, ikhfa' | Bab 11 · ms 136–151 |
+| 4 | Tempoh bacaan ghunnah | Bab 11 · ms 152–153 |
+| 5 | Qalqalah | Bab 8 · ms 85–87 |
+| 6 | Hukum lam lafaz Jalalah | Bab 8 · ms 74–75 |
+| 7 | Hukum huruf alif | Bab 8 · ms 73 |
+| 8 | Lam ta'rif (alif lam ma'rifah) | Bab 10 · ms 124–127 |
+
+### B8 — Mad Far'i (7 topik · bab 10, 12 · ms 115–123, 159–179)
+| # | Topik | Rujukan |
+|---|---|---|
+| 1 | Mad badal dan mad 'iwadh | Bab 12 · ms 159–160 |
+| 2 | Mad munfasil, muttasil, silah | Bab 12 · ms 161–167 |
+| 3 | Mad lazim dan huruf muqotto'ah | Bab 12 · ms 168–171 |
+| 4 | Mad 'aridh lissukun dan mad lin | Bab 12 · ms 172–173 |
+| 5 | Kesalahan ketika menyebut huruf mad | Bab 12 · ms 174–175 |
+| 6 | Kaedah faktor terkuat (lanjutan, dewasa sahaja) — *belum disahkan* | Bab 12 · ms 176–179 |
+| 7 | Idgham mutamathilain, mutajanisain, mutaqoribain, mutaba'idain — *belum disahkan* | Bab 10 · ms 115–123 |
+
+### B9 — Sifat & Gharib (12 topik · bab 8, 13, 14, 15 · ms 55–93, 180–195, 210–211) — *semua belum disahkan*
+| # | Topik | Rujukan | Nota peta asal |
+|---|---|---|---|
+| 1 | Hams/jahr, syiddah/rakhawah/bainiyyah | Bab 8 · ms 55–63 | Kedalaman belum putus |
+| 2 | Ukuran tempoh huruf bukan vokal dan berbaris | Bab 8 · ms 64–67 | Terlalu teknikal untuk pelajar biasa |
+| 3 | Isti'la'/istifal, tafkhim/tarqiq | Bab 8 · ms 68–72 | |
+| 4 | Hukum huruf ra' | Bab 8 · ms 76–81 | |
+| 5 | Itbaq/infitah | Bab 8 · ms 82–84 | |
+| 6 | Sofir | Bab 8 · ms 85–87 | Qalqalah dah di B7 |
+| 7 | Lin, inhiraf, takrir, tafassyi, istitholah | Bab 8 · ms 88–91 | Sebut ringkas, atau khas dewasa |
+| 8 | Dengung dari segi sifat, pengagihan sifat pada huruf | Bab 8 · ms 91–93 | |
+| 9 | Dua huruf sakin bertemu dalam satu atau dua perkataan | Bab 13 · ms 180–185 | Boleh B9 atau dewasa |
+| 10 | Bacaan gharib: tashil hamzah, imalah, nabr | Bab 14 · ms 186–191 | |
+| 11 | Perkataan khas riwayat Hafs | Bab 14 · ms belum dikenal pasti | |
+| 12 | Saktah | Bab 15 · ms 210–211 | |
+
+**Perlu disemak:** B8 #6–#7 dan semua B9 disusun semula dari tab Perbandingan (tab Susunan Topik tak sempat dibaca ketika itu). Jumlah topik sepadan, tetapi urutan dan muka surat perlu disemak dengan tab Susunan Topik sebelum modul dan peperiksaan dibina. Kedalaman sifat huruf B9 (biasa vs dewasa) juga perlu diputuskan.
 
 ## 5. Cara kerja
 ### Peperiksaan
